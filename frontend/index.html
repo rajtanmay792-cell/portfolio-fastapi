@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Tanmay Raj — High-level website developer crafting custom websites, full-stack web apps, and interactive 3D experiences. Direct inquiries receive flat 5%–45% off.">
+<meta name="theme-color" content="#000000">
+<title>Tanmay Raj | High-Level Website Developer</title>
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,800;1,9..144,300&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=16">
+</head>
+<body class="ready">
+<div id="progress" aria-hidden="true"></div>
+<canvas id="bg3d" aria-hidden="true"></canvas>
+<div id="spot"></div>
+<div id="grain"></div>
+<div id="cur"></div>
+
+<div class="hud-dock">
+  <button type="button" id="realm-hud" aria-label="Jump to next visual realm"><i aria-hidden="true"></i><span id="realm-name">01 · Deep Void</span></button>
+  <button type="button" id="sound-hud" aria-pressed="true" aria-label="Toggle cosmic background and click sounds"><span class="eq-bars" aria-hidden="true"><span></span><span></span><span></span></span><span id="sound-label">Sound On</span></button>
+</div>
+
+<button type="button" id="orbit-top" aria-label="Back to top" data-label="TOP">
+  <svg viewBox="0 0 44 44" aria-hidden="true">
+    <circle class="orbit-bg" cx="22" cy="22" r="19"></circle>
+    <circle class="orbit-bar" id="orbit-bar" cx="22" cy="22" r="19"></circle>
+  </svg>
+  <span>↑</span>
+</button>
+
+<nav class="topbar" aria-label="Primary">
+  <a href="#top" class="brand">TR<span>.WEB</span></a>
+  <div class="nav-links">
+    <a href="#websites">Websites</a>
+    <a href="#work">Work</a>
+    <a href="#resume">Resume</a>
+    <a href="pricing.html">Pricing</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <div class="nav-actions">
+    <a class="btn sm" href="pricing.html" data-label="RATES">Pricing</a>
+    <button type="button" class="btn sm" id="print-cv" data-label="PDF">Resume PDF</button>
+    <button type="button" class="btn sm" id="open">⌘K</button>
+    <button type="button" class="btn sm accent" id="admin-open">+ Project</button>
+  </div>
+</nav>
+
+<header id="top">
+  <p id="badge" hidden><b></b><span id="visits"></span></p>
+  <p class="eyebrow studio-status">
+    <span class="live-dot" aria-hidden="true"></span>
+    <span>AVAILABLE FOR PROJECTS · ALL WEBSITE TYPES</span>
+    <span class="clock-sep" aria-hidden="true">·</span>
+    <span id="studio-clock">IST</span>
+  </p>
+  <h1 aria-label="Tanmay Raj">
+    <span aria-hidden="true">Tanmay</span>
+    <span aria-hidden="true">Raj</span>
+  </h1>
+  <p class="lead">Not just websites. <strong>Digital experiences.</strong> I design and engineer every type of high-level website—from luxury portfolios and business sites to ecommerce stores, booking portals, and full-stack <strong>FastAPI + MongoDB</strong> web apps.</p>
+
+  <div class="hero-cta">
+    <a class="btn primary" href="#work" data-label="VIEW">Explore Work</a>
+    <a class="btn" href="pricing.html" data-label="RATES">Pricing &amp; Estimator</a>
+    <a class="btn" href="#resume" data-label="CV">Interactive Resume</a>
+    <button type="button" class="btn copy-mail" data-label="COPY">Copy Email</button>
+  </div>
+
+  <div class="offer-bar" style="margin-top:30px;max-width:920px" role="region" aria-label="Direct inquiry discount">
+    <div class="offer-copy">
+      <span class="offer-kicker"><i aria-hidden="true"></i>Direct Inquiry</span>
+      <p class="offer-text">Reach out directly for <span class="offer-accent">flat 5%–45% off</span> based on website type.</p>
+    </div>
+    <div class="offer-actions">
+      <button type="button" class="offer-btn wa-btn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.5a9.5 9.5 0 0 0-8.2 14.3L2.5 21.5l4.9-1.3A9.5 9.5 0 1 0 12 2.5Z"/><path d="M9.2 8.8c.2-.3.5-.3.8-.3h.5c.2 0 .4.2.5.4l.7 1.6c.1.2 0 .5-.1.6l-.5.6c-.1.2-.1.4 0 .6a6.4 6.4 0 0 0 2.7 2.4c.2.1.4.1.6-.1l.6-.7c.2-.2.4-.2.7-.1l1.5.7c.2.1.4.3.4.5v.5c0 .7-.5 1.3-1.2 1.4-1.3.2-3.4-.3-5.3-2.2-1.8-1.8-2.4-3.7-2.2-4.9.1-.4.2-.8.3-1Z"/></svg>
+        <span>WhatsApp</span>
+      </button>
+      <button type="button" class="offer-btn copy-discord" title="Discord: tanmayraj_21">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.3 5.3A16 16 0 0 0 15.4 4l-.5 1a14 14 0 0 0-5.8 0L8.6 4a16 16 0 0 0-3.9 1.3C2.2 9.1 1.5 12.8 1.9 16.4A16 16 0 0 0 6.7 19l1-1.6a10 10 0 0 1-1.6-.8l.4-.3a11 11 0 0 0 11 0l.4.3a10 10 0 0 1-1.6.8l1 1.6a16 16 0 0 0 4.8-2.6c.5-4.2-.8-7.8-2.8-11.1ZM8.8 14.3c-.9 0-1.6-.8-1.6-1.8s.7-1.8 1.6-1.8 1.6.8 1.6 1.8-.7 1.8-1.6 1.8Zm6.4 0c-.9 0-1.6-.8-1.6-1.8s.7-1.8 1.6-1.8 1.6.8 1.6 1.8-.7 1.8-1.6 1.8Z"/></svg>
+        <span>Discord</span>
+      </button>
+      <button type="button" class="offer-btn copy-mail" title="rajtanmay792@gmail.com">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="3"/><path d="m3.5 7 8.5 5.8L20.5 7"/></svg>
+        <span>Email</span>
+      </button>
+    </div>
+  </div>
+
+  <div class="metrics">
+    <div class="m-card tilt-card"><strong>Starting at ₹3k / $100</strong><span>Intro rates for clean first versions</span></div>
+    <div class="m-card tilt-card"><strong>All Website Types</strong><span>Business, Ecommerce, SaaS &amp; 3D Web</span></div>
+    <div class="m-card tilt-card"><strong>Design. Develop. Deliver.</strong><span>Fast, responsive &amp; launch-ready</span></div>
+  </div>
+</header>
+
+<section id="websites">
+  <h2>All Types of <em>Websites</em></h2>
+  <p class="sec-note">Turning imagination into interaction across every category—with flat 5%–45% off when you reach out directly on WhatsApp, Discord, or Email.</p>
+
+  <!-- Holographic Broadcast TV Deck + Dual Moving Ticker -->
+  <div class="tv-console rv" id="tv-console" aria-label="Interactive broadcast showcase of website types">
+    <div class="tv-topbar">
+      <span class="tv-live"><i aria-hidden="true"></i>ON AIR · TR.WEB BROADCAST</span>
+      <span class="tv-signal" id="tv-ch-label">CH 01 / 08 · AUTO-CYCLE</span>
+      <div class="tv-controls">
+        <button type="button" class="tv-ctrl" id="tv-prev" aria-label="Previous channel">‹</button>
+        <button type="button" class="tv-ctrl" id="tv-pause" aria-label="Pause or resume broadcast">❚❚</button>
+        <button type="button" class="tv-ctrl" id="tv-next" aria-label="Next channel">›</button>
+      </div>
+    </div>
+
+    <div class="tv-screen" id="tv-screen">
+      <div class="tv-scanlines" aria-hidden="true"></div>
+      <div class="tv-screen-body">
+        <div class="tv-copy">
+          <span class="tv-ch-pill" id="tv-ch-pill">CH 01 · STARTER</span>
+          <h3 id="tv-title">Luxury Portfolio Websites</h3>
+          <p id="tv-desc">Editorial showcases, Three.js interactive backgrounds, kinetic typography, and PDF-ready resumes built to convert leads.</p>
+          <div class="tv-tags" id="tv-tags">
+            <span>Three.js</span><span>Responsive UX</span><span>SEO Ready</span>
+          </div>
+        </div>
+        <div class="tv-meta-card">
+          <small>INTRO RATE</small>
+          <strong id="tv-price">₹3,000 / $100</strong>
+          <span class="tv-eta" id="tv-eta">Delivery: 3–5 Days</span>
+          <a class="btn sm primary" href="pricing.html#tiers" data-label="RATES">Compare &amp; Book →</a>
+        </div>
+      </div>
+      <div class="tv-progress" aria-hidden="true"><div id="tv-progress-bar"></div></div>
+    </div>
+
+    <div class="tv-channels" id="tv-channels" role="tablist" aria-label="Website broadcast channels"></div>
+
+    <div class="tv-ticker-wrap" aria-label="Scrolling list of all website categories">
+      <div class="tv-ticker">
+        <div class="tv-track">
+          <span>Portfolios</span><i>✦</i>
+          <span>Landing Pages</span><i>✦</i>
+          <span>Restaurants &amp; Cafes</span><i>✦</i>
+          <span>Business Websites</span><i>✦</i>
+          <span>Corporate Sites</span><i>✦</i>
+          <span>Ecommerce Stores</span><i>✦</i>
+          <span>Booking Portals</span><i>✦</i>
+          <span>SaaS MVPs</span><i>✦</i>
+          <span>3D Web Experiences</span><i>✦</i>
+          <span>Blogs &amp; Magazines</span><i>✦</i>
+          <span>Educational / LMS</span><i>✦</i>
+          <span>Real Estate Sites</span><i>✦</i>
+          <span>Portfolios</span><i>✦</i>
+          <span>Landing Pages</span><i>✦</i>
+          <span>Restaurants &amp; Cafes</span><i>✦</i>
+          <span>Business Websites</span><i>✦</i>
+          <span>Corporate Sites</span><i>✦</i>
+          <span>Ecommerce Stores</span><i>✦</i>
+          <span>Booking Portals</span><i>✦</i>
+          <span>SaaS MVPs</span><i>✦</i>
+          <span>3D Web Experiences</span><i>✦</i>
+          <span>Blogs &amp; Magazines</span><i>✦</i>
+          <span>Educational / LMS</span><i>✦</i>
+          <span>Real Estate Sites</span><i>✦</i>
+        </div>
+      </div>
+      <div class="tv-ticker reverse">
+        <div class="tv-track">
+          <span>Three.js / WebGL</span><i>◆</i>
+          <span>FastAPI Backend</span><i>◆</i>
+          <span>MongoDB Database</span><i>◆</i>
+          <span>Custom Admin CMS</span><i>◆</i>
+          <span>Mobile-First Design</span><i>◆</i>
+          <span>Technical SEO</span><i>◆</i>
+          <span>Core Web Vitals</span><i>◆</i>
+          <span>Dual INR / USD Estimator</span><i>◆</i>
+          <span>Command Palette ⌘K</span><i>◆</i>
+          <span>Spatial Audio FX</span><i>◆</i>
+          <span>Three.js / WebGL</span><i>◆</i>
+          <span>FastAPI Backend</span><i>◆</i>
+          <span>MongoDB Database</span><i>◆</i>
+          <span>Custom Admin CMS</span><i>◆</i>
+          <span>Mobile-First Design</span><i>◆</i>
+          <span>Technical SEO</span><i>◆</i>
+          <span>Core Web Vitals</span><i>◆</i>
+          <span>Dual INR / USD Estimator</span><i>◆</i>
+          <span>Command Palette ⌘K</span><i>◆</i>
+          <span>Spatial Audio FX</span><i>◆</i>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="type-grid">
+    <article class="type-card tilt-card rv"><span>FROM ₹3K / $100</span><h3>Portfolios</h3><p>Editorial showcases and interactive resumes built to stand out.</p></article>
+    <article class="type-card tilt-card rv"><span>FROM ₹4K / $150</span><h3>Landing Pages</h3><p>Conversion-focused launch pages for startups, products, and campaigns.</p></article>
+    <article class="type-card tilt-card rv"><span>FROM ₹7K / $250</span><h3>Restaurants &amp; Cafes</h3><p>Digital menus, ambiance storytelling, and direct booking or inquiry flows.</p></article>
+    <article class="type-card tilt-card rv"><span>FROM ₹8K / $300</span><h3>Business Websites</h3><p>Multi-section brand sites that move local and global businesses forward.</p></article>
+    <article class="type-card tilt-card rv"><span>FROM ₹15K / $500</span><h3>Corporate Sites</h3><p>Structured company websites built for agencies, teams, and trust.</p></article>
+    <article class="type-card tilt-card rv"><span>FROM ₹20K / $800</span><h3>Ecommerce Stores</h3><p>Fast product catalogs, shopping carts, checkout flows, and inventory control.</p></article>
+    <article class="type-card tilt-card rv"><span>FROM ₹20K / $800</span><h3>Booking Portals</h3><p>Appointments, table reservations, and service scheduling workflows.</p></article>
+    <article class="type-card tilt-card rv"><span>FROM ₹50K / $2,000</span><h3>SaaS &amp; 3D Web Apps</h3><p>Full-stack FastAPI + MongoDB MVPs, dashboards, and animated 3D experiences.</p></article>
+  </div>
+</section>
+
+<section id="services">
+  <h2>Why Work <em>With Me</em></h2>
+  <div class="cap-grid">
+    <article class="cap-card tilt-card rv">
+      <span class="cap-num">01</span>
+      <h3>Crafting Digital Experiences That Matter</h3>
+      <p>Every layout, typography scale, and colour palette is built from scratch—never generic templates.</p>
+    </article>
+    <article class="cap-card tilt-card rv">
+      <span class="cap-num">02</span>
+      <h3>Full-Stack Backend &amp; Admin Control</h3>
+      <p>Powered by Python FastAPI and MongoDB so you can publish content, track visits, and manage inquiries directly.</p>
+    </article>
+    <article class="cap-card tilt-card rv">
+      <span class="cap-num">03</span>
+      <h3>Cinematic 3D &amp; Fluid Motion</h3>
+      <p>Interactive Three.js scenes, mouse-reactive Bento cards, and smooth scroll reveals tuned for desktop and mobile.</p>
+    </article>
+    <article class="cap-card tilt-card rv">
+      <span class="cap-num">04</span>
+      <h3>End-to-End Launch &amp; Direct Support</h3>
+      <p>Mobile QA, SEO basics, clean source code handover, and direct communication on WhatsApp, Discord, or Email.</p>
+    </article>
+  </div>
+</section>
+
+<section id="work">
+  <div class="sec-head">
+    <h2>Selected <em>Work</em></h2>
+    <input id="search" type="search" placeholder="Search projects or stack…" aria-label="Search projects">
+  </div>
+  <p id="skills"></p>
+  <div id="filters"></div>
+  <div class="bento" id="grid"></div>
+</section>
+
+<section id="resume">
+  <div class="sec-head">
+    <h2>Interactive <em>Resume</em></h2>
+    <button type="button" class="btn primary" id="print-cv-2" data-label="PDF">Download / Print PDF</button>
+  </div>
+  <div class="resume-grid">
+    <div class="res-col">
+      <h3>Website Development Experience</h3>
+      <article class="res-item rv">
+        <span class="res-date">2025 — Present</span>
+        <h4>Independent Creative Developer &amp; Design Engineer</h4>
+        <p>Designing and engineering custom websites across industries—editorial portfolios, business sites, restaurant platforms, ecommerce stores, and full-stack web apps.</p>
+      </article>
+      <article class="res-item rv">
+        <span class="res-date">2024 — Present</span>
+        <h4>Frontend UI &amp; Interaction Specialist</h4>
+        <p>Building responsive HTML5, CSS3, and modern JavaScript interfaces with Three.js WebGL scenes, kinetic typography, Bento grids, and micro-interactions.</p>
+      </article>
+      <article class="res-item rv">
+        <span class="res-date">2024 — Present</span>
+        <h4>Full-Stack Web Architect</h4>
+        <p>Shipping Python FastAPI REST backends, MongoDB schemas, protected admin CMS routes, contact pipelines, and launch-ready deployments.</p>
+      </article>
+    </div>
+
+    <div class="res-col">
+      <h3>Web Tech Arsenal</h3>
+      <div class="stack-box rv">
+        <h4>Frontend &amp; 3D Motion</h4>
+        <div class="chips"><span>HTML5</span><span>CSS3 / Grid</span><span>JavaScript ES6+</span><span>Three.js / WebGL</span><span>Canvas 2D</span><span>Responsive UX</span></div>
+      </div>
+      <div class="stack-box rv">
+        <h4>Backend &amp; Databases</h4>
+        <div class="chips"><span>Python 3.12</span><span>FastAPI</span><span>MongoDB</span><span>Motor / PyMongo</span><span>Pydantic v2</span><span>REST APIs</span></div>
+      </div>
+      <div class="stack-box rv">
+        <h4>Launch, SEO &amp; Quality</h4>
+        <div class="chips"><span>Git &amp; GitHub</span><span>Technical SEO</span><span>Core Web Vitals</span><span>Admin Panels</span><span>API Security</span><span>Custom Domains</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="journey">
+  <h2>From Idea to <em>Live</em></h2>
+</section>
+
+<section class="cta-banner rv">
+  <div>
+    <p class="eyebrow">TRANSPARENT INTRO RATES · FLAT 5%–45% OFF DIRECT</p>
+    <h3>Ready to build your website?</h3>
+    <p>Compare packages in INR (₹) or USD ($), estimate your exact scope, and claim your direct-inquiry discount.</p>
+  </div>
+  <a class="btn primary" href="pricing.html" data-label="GO">Open Pricing Page →</a>
+</section>
+
+<section id="faq">
+  <h2>Common <em>Questions</em></h2>
+  <div class="faq-list">
+    <details class="rv"><summary>How do I get the flat 5%–45% discount?</summary><p>Contact me directly on WhatsApp, Discord (<code>tanmayraj_21</code>), or Email (<code>rajtanmay792@gmail.com</code>) with the website type you need. Your flat discount (5%–45%) depends on the website category and scope.</p></details>
+    <details class="rv"><summary>What types of websites do you build?</summary><p>Portfolios, landing pages, blogs, business and corporate sites, restaurants, ecommerce stores, booking portals, educational platforms, SaaS MVPs, and animated 3D web experiences.</p></details>
+    <details class="rv"><summary>Are domain, hosting, and maintenance included?</summary><p>Domain and hosting setup are priced separately, and optional add-ons like menu management or monthly maintenance can be added whenever needed.</p></details>
+    <details class="rv"><summary>Do I own 100% of the code after delivery?</summary><p>Yes. Upon final delivery, you receive the complete code repository, database schema, setup guide, and launch handover.</p></details>
+  </div>
+</section>
+
+<footer id="contact">
+  <h2>Let’s <em>Build</em></h2>
+  <div class="offer-bar" style="max-width:920px;margin-bottom:28px" role="region" aria-label="Direct inquiry discount">
+    <div class="offer-copy">
+      <span class="offer-kicker"><i aria-hidden="true"></i>Direct Inquiry</span>
+      <p class="offer-text">Contact via WhatsApp, Discord, or Email for <span class="offer-accent">flat 5%–45% off</span> eligible builds.</p>
+    </div>
+    <div class="offer-actions">
+      <button type="button" class="offer-btn wa-btn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.5a9.5 9.5 0 0 0-8.2 14.3L2.5 21.5l4.9-1.3A9.5 9.5 0 1 0 12 2.5Z"/><path d="M9.2 8.8c.2-.3.5-.3.8-.3h.5c.2 0 .4.2.5.4l.7 1.6c.1.2 0 .5-.1.6l-.5.6c-.1.2-.1.4 0 .6a6.4 6.4 0 0 0 2.7 2.4c.2.1.4.1.6-.1l.6-.7c.2-.2.4-.2.7-.1l1.5.7c.2.1.4.3.4.5v.5c0 .7-.5 1.3-1.2 1.4-1.3.2-3.4-.3-5.3-2.2-1.8-1.8-2.4-3.7-2.2-4.9.1-.4.2-.8.3-1Z"/></svg>
+        <span>WhatsApp</span>
+      </button>
+      <button type="button" class="offer-btn copy-discord" title="Discord: tanmayraj_21">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.3 5.3A16 16 0 0 0 15.4 4l-.5 1a14 14 0 0 0-5.8 0L8.6 4a16 16 0 0 0-3.9 1.3C2.2 9.1 1.5 12.8 1.9 16.4A16 16 0 0 0 6.7 19l1-1.6a10 10 0 0 1-1.6-.8l.4-.3a11 11 0 0 0 11 0l.4.3a10 10 0 0 1-1.6.8l1 1.6a16 16 0 0 0 4.8-2.6c.5-4.2-.8-7.8-2.8-11.1ZM8.8 14.3c-.9 0-1.6-.8-1.6-1.8s.7-1.8 1.6-1.8 1.6.8 1.6 1.8-.7 1.8-1.6 1.8Zm6.4 0c-.9 0-1.6-.8-1.6-1.8s.7-1.8 1.6-1.8 1.6.8 1.6 1.8-.7 1.8-1.6 1.8Z"/></svg>
+        <span>Discord</span>
+      </button>
+      <button type="button" class="offer-btn copy-mail" title="rajtanmay792@gmail.com">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="3"/><path d="m3.5 7 8.5 5.8L20.5 7"/></svg>
+        <span>Email</span>
+      </button>
+    </div>
+  </div>
+
+  <div class="contact-layout">
+    <form id="form">
+      <input name="name" placeholder="Your name" aria-label="Your name" maxlength="80" required>
+      <input name="email" type="email" placeholder="Your email" aria-label="Your email" maxlength="120" required>
+      <textarea name="message" rows="5" placeholder="Tell me about the website you want to build…" aria-label="Your message" maxlength="2000" required></textarea>
+      <button class="btn primary">Send Message</button>
+      <p id="note" role="status"></p>
+    </form>
+    <aside class="aside-card">
+      <h3>Direct Channels</h3>
+      <p>Engineering tomorrow’s digital experiences—message directly for a faster quote and flat 5%–45% off.</p>
+      <button type="button" class="btn primary wa-btn" data-label="CHAT">WhatsApp</button>
+      <button type="button" class="btn copy-discord" data-label="COPY">Discord: tanmayraj_21</button>
+      <button type="button" class="btn copy-mail" data-label="COPY">rajtanmay792@gmail.com</button>
+      <a class="btn" href="https://github.com/rajtanmay792-cell" target="_blank" rel="noopener" data-label="EXPLORE">GitHub</a>
+      <a class="btn accent" href="pricing.html" data-label="RATES">Pricing &amp; Packages</a>
+      <p class="meta-line">Live API Docs: <a href="/docs" target="_blank" rel="noopener">/docs</a></p>
+    </aside>
+  </div>
+</footer>
+
+<dialog id="case">
+  <div class="dlg-top">
+    <span class="pill" id="case-cat"></span>
+    <button type="button" class="btn sm" id="close">Close</button>
+  </div>
+  <h3 id="case-title"></h3>
+  <p id="case-desc"></p>
+  <p class="tags"></p>
+  <div class="dlg-actions">
+    <button type="button" class="btn" id="like"></button>
+    <div class="links"></div>
+  </div>
+</dialog>
+
+<dialog id="pal">
+  <input id="q" placeholder="Type a command (websites, work, pricing, resume, pdf)…" aria-label="Search commands">
+  <div id="cmds"></div>
+</dialog>
+
+<dialog id="admin-dlg">
+  <div class="dlg-top">
+    <h3>Publish Website Project</h3>
+    <button type="button" class="btn sm" id="admin-close">Close</button>
+  </div>
+  <form id="admin-form">
+    <input name="admin_key" type="password" placeholder="ADMIN_KEY (from .env)" required>
+    <input name="title" placeholder="Website title" maxlength="100" required>
+    <input name="category" placeholder="Type (Business, Ecommerce, SaaS, 3D Web)" maxlength="40" required>
+    <input name="tech" placeholder="Tech stack (comma separated: HTML, CSS, FastAPI, MongoDB)" required>
+    <input name="live" type="url" placeholder="Live URL (optional)">
+    <input name="code" type="url" placeholder="GitHub URL (optional)">
+    <textarea name="description" rows="4" placeholder="Website features &amp; impact summary" maxlength="1500" required></textarea>
+    <button class="btn primary">Save Project</button>
+    <p id="admin-note" role="status"></p>
+  </form>
+</dialog>
+
+<script src="app.js?v=16"></script>
+<script src="https://unpkg.com/three@0.160.0/build/three.min.js" defer></script>
+<script src="universe.js?v=16" defer></script>
+<script src="sound.js?v=16" defer></script>
+<script src="previews.js?v=16" defer></script>
+<script>
+(function initV15Upgrades() {
+  // 1. Live IST Studio Clock
+  const clockEl = document.getElementById("studio-clock");
+  function tickClock() {
+    if (!clockEl) return;
+    const t = new Intl.DateTimeFormat("en-IN", {
+      timeZone: "Asia/Kolkata", hour: "2-digit", minute: "2-digit", hour12: true
+    }).format(new Date());
+    clockEl.textContent = "IST " + t.toUpperCase();
+  }
+  tickClock();
+  setInterval(tickClock, 30000);
+
+  // 2. Holographic Broadcast TV Deck
+  const CHANNELS = [
+    { ch: "CH 01 · STARTER", short: "01 Portfolio", title: "Luxury Portfolio Websites", desc: "Editorial showcases, Three.js interactive scenes, kinetic typography, and print-ready resumes built to convert leads.", price: "₹3,000 / $100", eta: "Delivery: 3–5 Days", tags: ["Three.js", "Custom UI", "SEO Ready"] },
+    { ch: "CH 02 · LAUNCH", short: "02 Landing", title: "High-Conversion Landing Pages", desc: "Focused launch pages for startups, creators, and campaigns with instant load speeds and clear inquiry funnels.", price: "₹4,000 / $150", eta: "Delivery: 3–5 Days", tags: ["Fast Load", "Copy Flow", "Analytics"] },
+    { ch: "CH 03 · HOSPITALITY", short: "03 Restaurant", title: "Restaurants & Cafes", desc: "Filterable digital menus, ambiance storytelling, map integration, and commission-free WhatsApp or table booking.", price: "₹7,000 / $250", eta: "Delivery: 5–7 Days", tags: ["Digital Menu", "Table Booking", "Local SEO"] },
+    { ch: "CH 04 · GROWTH", short: "04 Business", title: "Multi-Section Business Sites", desc: "Bespoke brand websites built from scratch to establish authority and turn local or global visitors into clients.", price: "₹8,000 / $300", eta: "Delivery: 1 Week", tags: ["Bespoke UI", "Lead Forms", "Mobile QA"] },
+    { ch: "CH 05 · ENTERPRISE", short: "05 Corporate", title: "Corporate & Agency Platforms", desc: "Structured multi-page websites for teams, case studies, services, careers, and clean admin content updates.", price: "₹15,000 / $500", eta: "Delivery: 1–2 Weeks", tags: ["Case Studies", "Admin CMS", "Core Vitals"] },
+    { ch: "CH 06 · RETAIL", short: "06 Ecommerce", title: "Curated Ecommerce Stores", desc: "Fast product catalogs, category filters, smooth cart & checkout flows, and inventory control.", price: "₹20,000 / $800", eta: "Delivery: 2 Weeks", tags: ["Catalog", "Cart & Checkout", "Order Flow"] },
+    { ch: "CH 07 · SCHEDULING", short: "07 Booking", title: "Booking & Reservation Portals", desc: "Appointment scheduling, slot availability, and instant confirmation pipelines for clinics, salons, and venues.", price: "₹20,000 / $800", eta: "Delivery: 2 Weeks", tags: ["Live Slots", "Confirmations", "Dashboard"] },
+    { ch: "CH 08 · FLAGSHIP", short: "08 SaaS & 3D", title: "SaaS MVPs & 3D Web Apps", desc: "Complete FastAPI REST backends, MongoDB schemas, auth, protected admin dashboards, and custom WebGL worlds.", price: "₹50,000 / $2,000", eta: "Delivery: 2–4 Weeks", tags: ["FastAPI", "MongoDB", "WebGL 3D"] }
+  ];
+
+  const consoleEl = document.getElementById("tv-console");
+  const screenEl = document.getElementById("tv-screen");
+  const chBar = document.getElementById("tv-channels");
+  const barEl = document.getElementById("tv-progress-bar");
+  const pauseBtn = document.getElementById("tv-pause");
+
+  if (consoleEl && chBar) {
+    let idx = 0, paused = false, hovered = false, timer = null;
+    const DURATION = 5000;
+
+    CHANNELS.forEach((c, i) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "tv-ch-btn";
+      b.setAttribute("role", "tab");
+      b.textContent = c.short;
+      b.addEventListener("click", () => showChannel(i));
+      chBar.appendChild(b);
+    });
+
+    function restartBar() {
+      if (!barEl) return;
+      barEl.style.transition = "none";
+      barEl.style.width = "0%";
+      void barEl.offsetWidth;
+      if (!paused && !hovered) {
+        barEl.style.transition = `width ${DURATION}ms linear`;
+        barEl.style.width = "100%";
+      }
+    }
+
+    function scheduleNext() {
+      clearTimeout(timer);
+      if (paused || hovered) return;
+      timer = setTimeout(() => showChannel((idx + 1) % CHANNELS.length), DURATION);
+    }
+
+    function showChannel(nextIdx) {
+      idx = (nextIdx + CHANNELS.length) % CHANNELS.length;
+      const c = CHANNELS[idx];
+      screenEl.classList.remove("tv-switch");
+      void screenEl.offsetWidth;
+      screenEl.classList.add("tv-switch");
+
+      document.getElementById("tv-ch-pill").textContent = c.ch;
+      document.getElementById("tv-ch-label").textContent = `CH 0${idx + 1} / 0${CHANNELS.length} · ${paused ? "PAUSED" : "AUTO-CYCLE"}`;
+      document.getElementById("tv-title").textContent = c.title;
+      document.getElementById("tv-desc").textContent = c.desc;
+      document.getElementById("tv-price").textContent = c.price;
+      document.getElementById("tv-eta").textContent = c.eta;
+
+      const tagsEl = document.getElementById("tv-tags");
+      tagsEl.replaceChildren(...c.tags.map(t => {
+        const s = document.createElement("span");
+        s.textContent = t;
+        return s;
+      }));
+
+      chBar.querySelectorAll(".tv-ch-btn").forEach((b, i) => {
+        b.classList.toggle("active", i === idx);
+        b.setAttribute("aria-selected", String(i === idx));
+      });
+
+      restartBar();
+      scheduleNext();
+    }
+
+    document.getElementById("tv-prev")?.addEventListener("click", () => showChannel(idx - 1));
+    document.getElementById("tv-next")?.addEventListener("click", () => showChannel(idx + 1));
+    pauseBtn?.addEventListener("click", () => {
+      paused = !paused;
+      pauseBtn.textContent = paused ? "▶" : "❚❚";
+      document.getElementById("tv-ch-label").textContent = `CH 0${idx + 1} / 0${CHANNELS.length} · ${paused ? "PAUSED" : "AUTO-CYCLE"}`;
+      if (paused) { clearTimeout(timer); if (barEl) barEl.style.width = "0%"; }
+      else { restartBar(); scheduleNext(); }
+    });
+
+    consoleEl.addEventListener("mouseenter", () => { hovered = true; clearTimeout(timer); if (barEl) barEl.style.transition = "none"; });
+    consoleEl.addEventListener("mouseleave", () => { hovered = false; restartBar(); scheduleNext(); });
+
+    showChannel(0);
+  }
+
+  // 3. Magnetic 3D Tilt + Cursor Spotlight on Cards (desktop fine pointer only)
+  if (matchMedia("(pointer: fine)").matches) {
+    document.querySelectorAll(".tilt-card").forEach(card => {
+      card.addEventListener("pointermove", e => {
+        const r = card.getBoundingClientRect();
+        const x = e.clientX - r.left, y = e.clientY - r.top;
+        const rx = ((y / r.height) - 0.5) * -7;
+        const ry = ((x / r.width) - 0.5) * 7;
+        card.style.setProperty("--tx", `${x}px`);
+        card.style.setProperty("--ty", `${y}px`);
+        card.style.transform = `perspective(900px) rotateX(${rx}deg) rotateY(${ry}deg) translateY(-4px)`;
+      });
+      card.addEventListener("pointerleave", () => {
+        card.style.transform = "";
+      });
+    });
+  }
+
+  // 4. Floating Scroll Progress Orbit Ring ("Back to Top")
+  const orbitBtn = document.getElementById("orbit-top");
+  const orbitBar = document.getElementById("orbit-bar");
+  const CIRC = 2 * Math.PI * 19;
+  if (orbitBtn && orbitBar) {
+    orbitBar.style.strokeDasharray = CIRC;
+    const syncOrbit = () => {
+      const max = Math.max(1, document.documentElement.scrollHeight - innerHeight);
+      const p = Math.min(1, Math.max(0, scrollY / max));
+      orbitBar.style.strokeDashoffset = CIRC * (1 - p);
+      orbitBtn.classList.toggle("show", scrollY > 360);
+    };
+    addEventListener("scroll", syncOrbit, { passive: true });
+    orbitBtn.addEventListener("click", () => scrollTo({ top: 0, behavior: "smooth" }));
+    syncOrbit();
+  }
+})();
+</script>
+</body>
+</html>

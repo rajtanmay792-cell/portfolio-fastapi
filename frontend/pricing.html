@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Introductory website pricing by Tanmay Raj. Contact on WhatsApp, Discord, or Email for flat 5%–45% off eligible builds.">
+<meta name="theme-color" content="#000000">
+<title>Pricing &amp; Packages | Tanmay Raj</title>
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,800;1,9..144,300&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=16">
+</head>
+<body class="ready" id="pricing-page">
+<div id="progress" aria-hidden="true"></div>
+<canvas id="bg3d" aria-hidden="true"></canvas>
+<div id="spot"></div>
+<div id="grain"></div>
+<div id="cur"></div>
+<div class="hud-dock">
+  <button type="button" id="realm-hud" aria-label="Jump to next visual realm"><i aria-hidden="true"></i><span id="realm-name">01 · Deep Void</span></button>
+  <button type="button" id="sound-hud" aria-pressed="true" aria-label="Toggle cosmic background and click sounds"><span class="eq-bars" aria-hidden="true"><span></span><span></span><span></span></span><span id="sound-label">Sound On</span></button>
+</div>
+
+<nav class="topbar" aria-label="Primary">
+  <a href="index.html#top" class="brand">TR<span>.WEB</span></a>
+  <div class="nav-links">
+    <a href="index.html#websites">Websites</a>
+    <a href="index.html#work">Work</a>
+    <a href="index.html#resume">Resume</a>
+    <a href="pricing.html" class="active-link">Pricing</a>
+    <a href="index.html#contact">Contact</a>
+  </div>
+  <div class="nav-actions">
+    <a class="btn sm" href="index.html" data-label="HOME">← Portfolio</a>
+    <button type="button" class="btn sm" id="open">⌘K</button>
+  </div>
+</nav>
+
+<header class="pricing-hero">
+  <p class="eyebrow">INTRODUCTORY RATES · INDIA (₹) &amp; USA ($)</p>
+  <h1 class="pricing-h1">Transparent rates. <em>Uncommon craft.</em></h1>
+  <p class="lead">Practical introductory pricing for clean first versions with clear page, revision, and feature limits. Complex integrations are quoted separately.</p>
+
+  <div class="currency-switch" role="group" aria-label="Currency toggle">
+    <button type="button" class="btn sm on" data-cur="INR">₹ INR (India)</button>
+    <button type="button" class="btn sm" data-cur="USD">$ USD (USA / Global)</button>
+  </div>
+
+  <div class="offer-bar" style="margin-top:26px;max-width:920px" role="region" aria-label="Direct inquiry discount">
+    <div class="offer-copy">
+      <span class="offer-kicker"><i aria-hidden="true"></i>Direct Inquiry</span>
+      <p class="offer-text">Reach out directly for <span class="offer-accent">flat 5%–45% off</span> depending on your website type.</p>
+    </div>
+    <div class="offer-actions">
+      <button type="button" class="offer-btn wa-btn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.5a9.5 9.5 0 0 0-8.2 14.3L2.5 21.5l4.9-1.3A9.5 9.5 0 1 0 12 2.5Z"/><path d="M9.2 8.8c.2-.3.5-.3.8-.3h.5c.2 0 .4.2.5.4l.7 1.6c.1.2 0 .5-.1.6l-.5.6c-.1.2-.1.4 0 .6a6.4 6.4 0 0 0 2.7 2.4c.2.1.4.1.6-.1l.6-.7c.2-.2.4-.2.7-.1l1.5.7c.2.1.4.3.4.5v.5c0 .7-.5 1.3-1.2 1.4-1.3.2-3.4-.3-5.3-2.2-1.8-1.8-2.4-3.7-2.2-4.9.1-.4.2-.8.3-1Z"/></svg>
+        <span>WhatsApp</span>
+      </button>
+      <button type="button" class="offer-btn copy-discord" title="Discord: tanmayraj_21">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.3 5.3A16 16 0 0 0 15.4 4l-.5 1a14 14 0 0 0-5.8 0L8.6 4a16 16 0 0 0-3.9 1.3C2.2 9.1 1.5 12.8 1.9 16.4A16 16 0 0 0 6.7 19l1-1.6a10 10 0 0 1-1.6-.8l.4-.3a11 11 0 0 0 11 0l.4.3a10 10 0 0 1-1.6.8l1 1.6a16 16 0 0 0 4.8-2.6c.5-4.2-.8-7.8-2.8-11.1ZM8.8 14.3c-.9 0-1.6-.8-1.6-1.8s.7-1.8 1.6-1.8 1.6.8 1.6 1.8-.7 1.8-1.6 1.8Zm6.4 0c-.9 0-1.6-.8-1.6-1.8s.7-1.8 1.6-1.8 1.6.8 1.6 1.8-.7 1.8-1.6 1.8Z"/></svg>
+        <span>Discord</span>
+      </button>
+      <button type="button" class="offer-btn copy-mail" title="rajtanmay792@gmail.com">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="3"/><path d="m3.5 7 8.5 5.8L20.5 7"/></svg>
+        <span>Email</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<section id="tiers" class="in">
+  <h2>Starting <em>Packages</em></h2>
+  <p class="sec-note">Introductory rates for clean first versions. Direct contact on WhatsApp, Discord, or Email unlocks flat 5%–45% off according to website type.</p>
+  <div class="pkg-grid">
+    <article class="p-card rv in">
+      <span class="pill">01 · Starter</span>
+      <h3>Portfolio Website</h3>
+      <p class="p-sub">Refined personal showcase for your work, bio, and contact links.</p>
+      <div class="price" data-inr="3000" data-usd="100">₹3,000</div>
+      <span class="p-alt" data-inr-alt="Range ₹3k–8k · USA $100–300" data-usd-alt="Range $100–300 · India ₹3k–8k">Range ₹3k–8k · USA $100–300</span>
+      <span class="discount-tag">5%–45% off via WhatsApp, Discord or Email</span>
+      <button type="button" class="btn book-tier" data-tier="Portfolio Website" data-inr="3000" data-usd="100" data-label="BOOK">Select Portfolio</button>
+    </article>
+
+    <article class="p-card rv in">
+      <span class="pill">02 · Launch</span>
+      <h3>Landing Page</h3>
+      <p class="p-sub">Conversion-focused single page for products, startups, and campaigns.</p>
+      <div class="price" data-inr="4000" data-usd="150">₹4,000</div>
+      <span class="p-alt" data-inr-alt="Range ₹4k–10k · USA $150–500" data-usd-alt="Range $150–500 · India ₹4k–10k">Range ₹4k–10k · USA $150–500</span>
+      <span class="discount-tag">5%–45% off via WhatsApp, Discord or Email</span>
+      <button type="button" class="btn book-tier" data-tier="Landing Page" data-inr="4000" data-usd="150" data-label="BOOK">Select Landing Page</button>
+    </article>
+
+    <article class="p-card rv in">
+      <span class="pill">03 · Editorial</span>
+      <h3>Blog Website</h3>
+      <p class="p-sub">Readable publishing platform with clean typography, categories, and SEO.</p>
+      <div class="price" data-inr="5000" data-usd="200">₹5,000</div>
+      <span class="p-alt" data-inr-alt="Range ₹5k–15k · USA $200–600" data-usd-alt="Range $200–600 · India ₹5k–15k">Range ₹5k–15k · USA $200–600</span>
+      <span class="discount-tag">5%–45% off via WhatsApp, Discord or Email</span>
+      <button type="button" class="btn book-tier" data-tier="Blog Website" data-inr="5000" data-usd="200" data-label="BOOK">Select Blog</button>
+    </article>
+
+    <article class="p-card rv in">
+      <span class="pill">04 · Hospitality</span>
+      <h3>Restaurant Website</h3>
+      <p class="p-sub">Digital menu showcase, location storytelling, and direct inquiry flow.</p>
+      <div class="price" data-inr="7000" data-usd="250">₹7,000</div>
+      <span class="p-alt" data-inr-alt="Range ₹7k–15k · USA $250–600" data-usd-alt="Range $250–600 · India ₹7k–15k">Range ₹7k–15k · USA $250–600</span>
+      <span class="discount-tag">5%–45% off via WhatsApp, Discord or Email</span>
+      <button type="button" class="btn book-tier" data-tier="Restaurant Website" data-inr="7000" data-usd="250" data-label="BOOK">Select Restaurant</button>
+    </article>
+
+    <article class="p-card featured rv in">
+      <span class="pill hot">05 · Most Selected</span>
+      <h3>Business Website</h3>
+      <p class="p-sub">Editorial multi-section brand site designed to earn trust and win inquiries.</p>
+      <div class="price" data-inr="8000" data-usd="300">₹8,000</div>
+      <span class="p-alt" data-inr-alt="Range ₹8k–20k · USA $300–800" data-usd-alt="Range $300–800 · India ₹8k–20k">Range ₹8k–20k · USA $300–800</span>
+      <span class="discount-tag">5%–45% off via WhatsApp, Discord or Email</span>
+      <button type="button" class="btn primary book-tier" data-tier="Business Website" data-inr="8000" data-usd="300" data-label="BOOK">Select Business</button>
+    </article>
+
+    <article class="p-card rv in">
+      <span class="pill">06 · Company</span>
+      <h3>Corporate Website</h3>
+      <p class="p-sub">Structured site for teams, agencies, services, and case studies.</p>
+      <div class="price" data-inr="15000" data-usd="500">₹15,000</div>
+      <span class="p-alt" data-inr-alt="Range ₹15k–40k · USA $500–1,500" data-usd-alt="Range $500–1,500 · India ₹15k–40k">Range ₹15k–40k · USA $500–1,500</span>
+      <span class="discount-tag">5%–45% off via WhatsApp, Discord or Email</span>
+      <button type="button" class="btn book-tier" data-tier="Corporate Website" data-inr="15000" data-usd="500" data-label="BOOK">Select Corporate</button>
+    </article>
+
+    <article class="p-card rv in">
+      <span class="pill">07 · Education</span>
+      <h3>Educational Website</h3>
+      <p class="p-sub">Clean school, coaching, or course platform with program details and inquiries.</p>
+      <div class="price" data-inr="15000" data-usd="600">₹15,000</div>
+      <span class="p-alt" data-inr-alt="Range ₹15k–50k · USA $600–2,500" data-usd-alt="Range $600–2,500 · India ₹15k–50k">Range ₹15k–50k · USA $600–2,500</span>
+      <span class="discount-tag">5%–45% off via WhatsApp, Discord or Email</span>
+      <button type="button" class="btn book-tier" data-tier="Educational Website" data-inr="15000" data-usd="600" data-label="BOOK">Select Educational</button>
+    </article>
+
+    <article class="p-card rv in">
+      <span class="pill">08 · Retail</span>
+      <h3>Ecommerce Website</h3>
+      <p class="p-sub">Curated catalog, cart, checkout flow, and clean starter store setup.</p>
+      <div class="price" data-inr="20000" data-usd="800">₹20,000</div>
+      <span class="p-alt" data-inr-alt="Range ₹20k–50k · USA $800–2,500" data-usd-alt="Range $800–2,500 · India ₹20k–50k">Range ₹20k–50k · USA $800–2,500</span>
+      <span class="discount-tag">5%–45% off via WhatsApp, Discord or Email</span>
+      <button type="button" class="btn book-tier" data-tier="Ecommerce Website" data-inr="20000" data-usd="800" data-label="BOOK">Select Ecommerce</button>
+    </article>
+
+    <article class="p-card rv in">
+      <span class="pill">09 · Scheduling</span>
+      <h3>Booking Website</h3>
+      <p class="p-sub">Appointments, table reservations, and direct confirmation flows.</p>
+      <div class="price" data-inr="20000" data-usd="800">₹20,000</div>
+      <span class="p-alt" data-inr-alt="Range ₹20k–60k · USA $800–3,000" data-usd-alt="Range $800–3,000 · India ₹20k–60k">Range ₹20k–60k · USA $800–3,000</span>
+      <span class="discount-tag">5%–45% off via WhatsApp, Discord or Email</span>
+      <button type="button" class="btn book-tier" data-tier="Booking Website" data-inr="20000" data-usd="800" data-label="BOOK">Select Booking</button>
+    </article>
+
+    <article class="p-card wide-card rv in">
+      <div class="wide-inner">
+        <div>
+          <span class="pill hot">10 · Flagship Full-Stack</span>
+          <h3>SaaS MVP / Custom Web App</h3>
+          <p class="p-sub">Complete frontend craft, FastAPI backend API, MongoDB schema, authentication, and MVP launch. Direct contact unlocks flat 5%–45% off according to scope.</p>
+        </div>
+        <div class="wide-cta">
+          <div class="price" data-inr="50000" data-usd="2000">₹50,000</div>
+          <span class="p-alt" data-inr-alt="Range ₹50k–2L · USA $2,000–8,000" data-usd-alt="Range $2,000–8,000 · India ₹50k–2L">Range ₹50k–2L · USA $2,000–8,000</span>
+          <button type="button" class="btn primary book-tier" data-tier="SaaS MVP" data-inr="50000" data-usd="2000" data-label="BOOK">Start SaaS MVP</button>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section id="bundle" class="in">
+  <h2>Example <em>Restaurant Bundle</em></h2>
+  <p class="sec-note">Build only what adds real value—for example, a complete restaurant setup broken down clearly:</p>
+  <div class="bundle-box rv in">
+    <div class="bundle-row"><span>Website design &amp; development</span><strong>₹10,000</strong></div>
+    <div class="bundle-row"><span>Menu management</span><strong>₹2,000</strong></div>
+    <div class="bundle-row"><span>Monthly maintenance</span><strong>₹1,000 / mo</strong></div>
+    <div class="bundle-row"><span>Domain &amp; hosting setup</span><strong>Priced separately</strong></div>
+    <p class="discount-note">Reach out on <strong>WhatsApp</strong>, <strong>Discord (<code>tanmayraj_21</code>)</strong>, or <strong>Email (<code>rajtanmay792@gmail.com</code>)</strong> for a <strong>flat 5%–45% off</strong> depending on the website type.</p>
+  </div>
+</section>
+
+<section id="all-types" class="in">
+  <div class="sec-head">
+    <h2>Intro vs. <em>Market</em></h2>
+    <input id="type-search" type="search" placeholder="Search type (SaaS, booking, LMS)…" aria-label="Filter website types">
+  </div>
+  <p class="sec-note">Broad planning ranges assuming a straightforward first version; complex integrations cost extra.</p>
+  <div class="table-wrap">
+    <table class="cmp-table" id="types-table">
+      <thead>
+        <tr>
+          <th>Website Type</th>
+          <th class="col-inr col-active">Intro (India)</th>
+          <th class="col-usd">Intro (USA)</th>
+          <th class="col-mkt">Typical Market</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Personal portfolio</td><td class="col-inr col-active">₹3k–8k</td><td class="col-usd">$100–300</td><td class="col-mkt">₹5k–25k · $300–1,500</td><td><button type="button" class="btn xs quote-row" data-scope="Personal portfolio" data-inr-range="₹3k–8k" data-usd-range="$100–300">Quote</button></td></tr>
+        <tr><td>Landing page</td><td class="col-inr col-active">₹4k–10k</td><td class="col-usd">$150–500</td><td class="col-mkt">₹5k–20k · $500–2,000</td><td><button type="button" class="btn xs quote-row" data-scope="Landing page" data-inr-range="₹4k–10k" data-usd-range="$150–500">Quote</button></td></tr>
+        <tr><td>Blog website</td><td class="col-inr col-active">₹5k–15k</td><td class="col-usd">$200–600</td><td class="col-mkt">₹10k–40k · $500–3,000</td><td><button type="button" class="btn xs quote-row" data-scope="Blog website" data-inr-range="₹5k–15k" data-usd-range="$200–600">Quote</button></td></tr>
+        <tr><td>Business website</td><td class="col-inr col-active">₹8k–20k</td><td class="col-usd">$300–800</td><td class="col-mkt">₹15k–75k · $1,500–6,000</td><td><button type="button" class="btn xs quote-row" data-scope="Business website" data-inr-range="₹8k–20k" data-usd-range="$300–800">Quote</button></td></tr>
+        <tr><td>Restaurant website</td><td class="col-inr col-active">₹7k–15k</td><td class="col-usd">$250–600</td><td class="col-mkt">₹10k–50k · $500–3,000</td><td><button type="button" class="btn xs quote-row" data-scope="Restaurant website" data-inr-range="₹7k–15k" data-usd-range="$250–600">Quote</button></td></tr>
+        <tr><td>Corporate website</td><td class="col-inr col-active">₹15k–40k</td><td class="col-usd">$500–1,500</td><td class="col-mkt">₹50k–2L · $3k–15k</td><td><button type="button" class="btn xs quote-row" data-scope="Corporate website" data-inr-range="₹15k–40k" data-usd-range="$500–1,500">Quote</button></td></tr>
+        <tr><td>Ecommerce website</td><td class="col-inr col-active">₹20k–50k</td><td class="col-usd">$800–2,500</td><td class="col-mkt">₹40k–3L · $4k–30k</td><td><button type="button" class="btn xs quote-row" data-scope="Ecommerce website" data-inr-range="₹20k–50k" data-usd-range="$800–2,500">Quote</button></td></tr>
+        <tr><td>Booking website</td><td class="col-inr col-active">₹20k–60k</td><td class="col-usd">$800–3,000</td><td class="col-mkt">₹30k–2L · $2k–15k</td><td><button type="button" class="btn xs quote-row" data-scope="Booking website" data-inr-range="₹20k–60k" data-usd-range="$800–3,000">Quote</button></td></tr>
+        <tr><td>Educational website</td><td class="col-inr col-active">₹15k–50k</td><td class="col-usd">$600–2,500</td><td class="col-mkt">₹25k–1.5L · $2k–10k</td><td><button type="button" class="btn xs quote-row" data-scope="Educational website" data-inr-range="₹15k–50k" data-usd-range="$600–2,500">Quote</button></td></tr>
+        <tr><td>SaaS MVP</td><td class="col-inr col-active">₹50k–2L</td><td class="col-usd">$2,000–8,000</td><td class="col-mkt">₹1.5L–15L+ · $10k–100k+</td><td><button type="button" class="btn xs quote-row" data-scope="SaaS MVP" data-inr-range="₹50k–2L" data-usd-range="$2,000–8,000">Quote</button></td></tr>
+        <tr><td>Real estate website</td><td class="col-inr col-active">Custom quote</td><td class="col-usd">Custom quote</td><td class="col-mkt">₹30k–1.5L · $2k–10k</td><td><button type="button" class="btn xs quote-row" data-scope="Real estate website" data-inr-range="Custom (market ₹30k–1.5L)" data-usd-range="Custom (market $2k–10k)">Quote</button></td></tr>
+        <tr><td>Online course / LMS</td><td class="col-inr col-active">Custom quote</td><td class="col-usd">Custom quote</td><td class="col-mkt">₹50k–3L · $3k–20k</td><td><button type="button" class="btn xs quote-row" data-scope="Online course / LMS" data-inr-range="Custom (market ₹50k–3L)" data-usd-range="Custom (market $3k–20k)">Quote</button></td></tr>
+        <tr><td>Job portal</td><td class="col-inr col-active">Custom quote</td><td class="col-usd">Custom quote</td><td class="col-mkt">₹50k–3L · $5k–25k</td><td><button type="button" class="btn xs quote-row" data-scope="Job portal" data-inr-range="Custom (market ₹50k–3L)" data-usd-range="Custom (market $5k–25k)">Quote</button></td></tr>
+        <tr><td>News / magazine</td><td class="col-inr col-active">Custom quote</td><td class="col-usd">Custom quote</td><td class="col-mkt">₹20k–1L · $1.5k–8k</td><td><button type="button" class="btn xs quote-row" data-scope="News / magazine" data-inr-range="Custom (market ₹20k–1L)" data-usd-range="Custom (market $1.5k–8k)">Quote</button></td></tr>
+        <tr><td>AI-powered web app</td><td class="col-inr col-active">Custom quote</td><td class="col-usd">Custom quote</td><td class="col-mkt">₹1L–15L+ · $10k–100k+</td><td><button type="button" class="btn xs quote-row" data-scope="AI-powered web app" data-inr-range="Custom (market ₹1L–15L+)" data-usd-range="Custom (market $10k–100k+)">Quote</button></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="maintenance" class="in">
+  <h2>Monthly Care &amp; <em>Retainers</em></h2>
+  <p class="sec-note">Optional ongoing support after launch to keep your site fast, secure, and updated.</p>
+  <div class="maint-grid">
+    <article class="m-plan rv in"><h3>Basic Maintenance</h3><div class="m-price" data-inr-range="₹500–2,000 / mo" data-usd-range="$20–75 / mo">₹500–2,000 / mo</div><p>Routine checks, minor bug fixes, and uptime monitoring.</p></article>
+    <article class="m-plan rv in"><h3>Security &amp; Backups</h3><div class="m-price" data-inr-range="₹1,000–3,000 / mo" data-usd-range="$30–100 / mo">₹1,000–3,000 / mo</div><p>Scheduled backups, patches, and baseline hardening.</p></article>
+    <article class="m-plan rv in"><h3>Content Updates</h3><div class="m-price" data-inr-range="₹1,000–5,000 / mo" data-usd-range="$50–200 / mo">₹1,000–5,000 / mo</div><p>Page edits, menus, catalog updates, and copy tweaks.</p></article>
+    <article class="m-plan rv in"><h3>SEO Maintenance</h3><div class="m-price" data-inr-range="₹3,000–15,000 / mo" data-usd-range="$150–750 / mo">₹3,000–15,000 / mo</div><p>Technical SEO audits, metadata tuning, and indexing.</p></article>
+    <article class="m-plan rv in"><h3>Hosting Management</h3><div class="m-price" data-inr-range="₹500–2,000 / mo" data-usd-range="$20–100 / mo">₹500–2,000 / mo</div><p>DNS, SSL renewals, server health, and deployments.</p></article>
+  </div>
+</section>
+
+<section id="estimator" class="in">
+  <h2>Estimate Your <em>Build</em></h2>
+  <div class="est-layout">
+    <div class="est-controls">
+      <label class="est-label">1. Starting Package (One-Time)
+        <select id="est-base">
+          <option value="Portfolio Website" data-inr="3000" data-usd="100">Portfolio Website</option>
+          <option value="Landing Page" data-inr="4000" data-usd="150">Landing Page</option>
+          <option value="Blog Website" data-inr="5000" data-usd="200">Blog Website</option>
+          <option value="Restaurant Website" data-inr="7000" data-usd="250">Restaurant Website</option>
+          <option value="Business Website" data-inr="8000" data-usd="300" selected>Business Website</option>
+          <option value="Corporate Website" data-inr="15000" data-usd="500">Corporate Website</option>
+          <option value="Educational Website" data-inr="15000" data-usd="600">Educational Website</option>
+          <option value="Ecommerce Website" data-inr="20000" data-usd="800">Ecommerce Website</option>
+          <option value="Booking Website" data-inr="20000" data-usd="800">Booking Website</option>
+          <option value="SaaS MVP" data-inr="50000" data-usd="2000">SaaS MVP</option>
+        </select>
+      </label>
+
+      <label class="est-label">2. Build Method
+        <select id="est-method">
+          <option value="HTML, CSS, JavaScript">HTML, CSS, JavaScript</option>
+          <option value="React / Next.js">React / Next.js</option>
+          <option value="Custom backend + frontend (FastAPI + MongoDB)" selected>Custom backend + frontend (FastAPI + MongoDB)</option>
+          <option value="WordPress">WordPress</option>
+          <option value="No-code builder (Wix / Webflow)">No-code builder (Wix / Webflow)</option>
+          <option value="Shopify">Shopify</option>
+          <option value="AI-assisted development">AI-assisted development</option>
+        </select>
+      </label>
+
+      <p class="est-sub">3. Optional Monthly Care (starting rates)</p>
+      <label class="addon"><input type="checkbox" class="est-monthly" value="Basic maintenance" data-inr="500" data-usd="20"><span>Basic maintenance</span><strong data-inr="500" data-usd="20">+₹500/mo</strong></label>
+      <label class="addon"><input type="checkbox" class="est-monthly" value="Security & backups" data-inr="1000" data-usd="30"><span>Security &amp; backups</span><strong data-inr="1000" data-usd="30">+₹1,000/mo</strong></label>
+      <label class="addon"><input type="checkbox" class="est-monthly" value="Content updates" data-inr="1000" data-usd="50"><span>Content updates</span><strong data-inr="1000" data-usd="50">+₹1,000/mo</strong></label>
+      <label class="addon"><input type="checkbox" class="est-monthly" value="SEO maintenance" data-inr="3000" data-usd="150"><span>SEO maintenance</span><strong data-inr="3000" data-usd="150">+₹3,000/mo</strong></label>
+      <label class="addon"><input type="checkbox" class="est-monthly" value="Website hosting management" data-inr="500" data-usd="20"><span>Website hosting management</span><strong data-inr="500" data-usd="20">+₹500/mo</strong></label>
+    </div>
+
+    <aside class="est-summary">
+      <span class="pill hot">5%–45% DIRECT DISCOUNT</span>
+      <div class="est-group">
+        <small>STARTING ONE-TIME BUILD (BEFORE DISCOUNT)</small>
+        <div class="est-total" id="est-total">₹8,000</div>
+      </div>
+      <div class="est-group">
+        <small>OPTIONAL MONTHLY CARE</small>
+        <div class="est-monthly-total" id="est-monthly-total">₹0 / mo</div>
+      </div>
+      <p id="est-breakdown">Business Website · Custom backend + frontend (FastAPI + MongoDB)</p>
+      <span class="discount-tag">Flat 5%–45% off via WhatsApp, Discord or Email</span>
+      <button type="button" class="btn primary" id="lock-estimate" data-label="BOOK">Lock Scope &amp; Send Inquiry</button>
+    </aside>
+  </div>
+</section>
+
+<section id="platforms" class="in">
+  <h2>Platforms &amp; <em>Stacks</em></h2>
+  <div class="plat-grid">
+    <div class="plat-card"><strong>WordPress</strong><span>Business websites and blogs</span></div>
+    <div class="plat-card"><strong>Wix</strong><span>Drag-and-drop website building</span></div>
+    <div class="plat-card"><strong>Webflow</strong><span>Professional custom-designed sites</span></div>
+    <div class="plat-card"><strong>Shopify</strong><span>Ecommerce stores</span></div>
+    <div class="plat-card"><strong>Vercel</strong><span>Hosting modern web applications</span></div>
+    <div class="plat-card"><strong>Lovable</strong><span>AI-assisted website building</span></div>
+  </div>
+</section>
+
+<footer id="contact" class="in">
+  <div class="offer-bar" style="max-width:920px" role="region" aria-label="Direct inquiry discount">
+    <div class="offer-copy">
+      <span class="offer-kicker"><i aria-hidden="true"></i>Direct Inquiry</span>
+      <p class="offer-text">© 2026 Tanmay Raj · Direct inquiries receive <span class="offer-accent">flat 5%–45% off</span>.</p>
+    </div>
+    <div class="offer-actions">
+      <a class="offer-btn" href="index.html"><span>← Portfolio</span></a>
+      <button type="button" class="offer-btn wa-btn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.5a9.5 9.5 0 0 0-8.2 14.3L2.5 21.5l4.9-1.3A9.5 9.5 0 1 0 12 2.5Z"/><path d="M9.2 8.8c.2-.3.5-.3.8-.3h.5c.2 0 .4.2.5.4l.7 1.6c.1.2 0 .5-.1.6l-.5.6c-.1.2-.1.4 0 .6a6.4 6.4 0 0 0 2.7 2.4c.2.1.4.1.6-.1l.6-.7c.2-.2.4-.2.7-.1l1.5.7c.2.1.4.3.4.5v.5c0 .7-.5 1.3-1.2 1.4-1.3.2-3.4-.3-5.3-2.2-1.8-1.8-2.4-3.7-2.2-4.9.1-.4.2-.8.3-1Z"/></svg>
+        <span>WhatsApp</span>
+      </button>
+      <button type="button" class="offer-btn copy-discord" title="Discord: tanmayraj_21">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.3 5.3A16 16 0 0 0 15.4 4l-.5 1a14 14 0 0 0-5.8 0L8.6 4a16 16 0 0 0-3.9 1.3C2.2 9.1 1.5 12.8 1.9 16.4A16 16 0 0 0 6.7 19l1-1.6a10 10 0 0 1-1.6-.8l.4-.3a11 11 0 0 0 11 0l.4.3a10 10 0 0 1-1.6.8l1 1.6a16 16 0 0 0 4.8-2.6c.5-4.2-.8-7.8-2.8-11.1ZM8.8 14.3c-.9 0-1.6-.8-1.6-1.8s.7-1.8 1.6-1.8 1.6.8 1.6 1.8-.7 1.8-1.6 1.8Zm6.4 0c-.9 0-1.6-.8-1.6-1.8s.7-1.8 1.6-1.8 1.6.8 1.6 1.8-.7 1.8-1.6 1.8Z"/></svg>
+        <span>Discord</span>
+      </button>
+      <button type="button" class="offer-btn copy-mail" title="rajtanmay792@gmail.com">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="3"/><path d="m3.5 7 8.5 5.8L20.5 7"/></svg>
+        <span>Email</span>
+      </button>
+    </div>
+  </div>
+</footer>
+
+<dialog id="book-dlg">
+  <div class="dlg-top">
+    <h3>Request Your Quote</h3>
+    <button type="button" class="btn sm" id="book-close">Close</button>
+  </div>
+  <p class="pill hot">Direct Inquiry · Flat 5%–45% Off</p>
+  <p class="pill" id="book-scope-pill" style="margin-top:8px"></p>
+  <form id="book-form" style="margin-top:14px">
+    <input name="name" placeholder="Your name" maxlength="80" required>
+    <input name="email" type="email" placeholder="Your email" maxlength="120" required>
+    <textarea name="message" rows="4" placeholder="Share your website type, WhatsApp/Discord handle (optional), and deadline…" maxlength="1600" required></textarea>
+    <button class="btn primary">Send Inquiry</button>
+    <p id="book-note" role="status"></p>
+  </form>
+</dialog>
+
+<dialog id="pal">
+  <input id="q" placeholder="Jump to packages, bundle, comparison, estimator…" aria-label="Search commands">
+  <div id="cmds"></div>
+</dialog>
+
+<script src="app.js?v=16"></script>
+<script src="https://unpkg.com/three@0.160.0/build/three.min.js" defer></script>
+<script src="universe.js?v=16" defer></script>
+<script src="sound.js?v=16" defer></script>
+<script src="previews.js?v=16" defer></script>
+</body>
+</html>
